@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ticket Details</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+
+<h1>Ticket Details</h1>
+
+<p><strong>Title:</strong> {{ ticket[1] }}</p>
+
+<p><strong>Description:</strong> {{ ticket[2] }}</p>
+
+<p><strong>Priority:</strong> {{ ticket[3] }}</p>
+
+<p><strong>Status:</strong> {{ ticket[4] }}</p>
+
+<p><strong>Created:</strong> {{ ticket[5] }}</p>
+
+<form method="POST">
+
+    <label>Update Status:</label>
+
+    <select name="status">
+        <option>Open</option>
+        <option>In Progress</option>
+        <option>Resolved</option>
+        <option>Closed</option>
+    </select>
+
+    <button type="submit">Update</button>
+
+</form>
+
+<br>
+
+<a href="/">Back to Dashboard</a>
+
+</body>
+</html>

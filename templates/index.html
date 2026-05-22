@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>IT Ticket Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+
+<h1>IT Ticket Dashboard</h1>
+
+<a href="/create">Create New Ticket</a>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Title</th>
+        <th>Priority</th>
+        <th>Status</th>
+        <th>Created</th>
+    </tr>
+
+    {% for ticket in tickets %}
+    <tr>
+        <td>{{ ticket[0] }}</td>
+        <td>
+            <a href="/ticket/{{ ticket[0] }}">
+                {{ ticket[1] }}
+            </a>
+        </td>
+        <td class="{{ ticket[3].lower() }}">{{ ticket[3] }}</td>
+
+<td class="{{ ticket[4].lower().replace(' ', '-') }}">
+    {{ ticket[4] }}
+</td>
+        <td>{{ ticket[5] }}</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+</body>
+</html>
